@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Match Legends</title>
+<style>
+:root{--bg:#11152d;--panel:#20264a;--panel2:#303867;--pink:#ff4fa3;--cyan:#49d9ff;--gold:#ffd166;--text:#f7f7ff;--muted:#b8c0e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#29346a,#11152d 58%);color:var(--text);font:16px system-ui,Arial}
+header{text-align:center;padding:18px 12px 8px}h1{margin:0;color:white;text-shadow:0 0 18px var(--pink)}header p{margin:5px;color:var(--muted);font-size:13px}
+nav{display:flex;gap:6px;overflow:auto;padding:9px;background:#11152df0;position:sticky;top:0;z-index:5}
+button{border:0;border-radius:12px;padding:10px 13px;background:var(--panel2);color:white;font-weight:700;cursor:pointer}button.primary{background:linear-gradient(100deg,var(--pink),#8058ef)}button:disabled{opacity:.45}
+nav button.active{background:linear-gradient(100deg,var(--pink),#8058ef)}
+main{max-width:780px;margin:auto;padding:10px 13px 40px}.panel{background:#20264aee;border:1px solid #58619a;border-radius:18px;padding:15px;margin:10px 0}
+h2{font-size:20px;margin:0 0 10px}h3{margin:12px 0 7px}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #6873a8;background:#141a38;color:white;margin:5px 0}
+.tab{display:none}.tab.active{display:block}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:360px;margin:12px auto}.tile{aspect-ratio:1;border-radius:11px;font-size:27px;padding:0;background:#394477;box-shadow:inset 0 -4px #171d3b}.tile.sel{outline:3px solid var(--gold)}
+.chatlog{height:180px;overflow:auto;background:#151b39;padding:9px;border-radius:10px;margin:8px 0}.msg{background:#303867;padding:7px 9px;border-radius:9px;margin:5px 0;overflow-wrap:anywhere}
+.stat{background:#303867;padding:10px;border-radius:12px;flex:1;min-width:90px;text-align:center}.stat b{display:block;color:var(--gold);font-size:20px}
+video{width:48%;max-height:220px;background:#080b18;border-radius:12px;object-fit:cover}#callVideos{display:flex;gap:7px;flex-wrap:wrap}
+.notice{padding:10px;border-radius:10px;background:#382d52;color:#ffe2f0;font-size:13px}.online{color:#75f0ba}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+</style>
+</head>
+<body>
+<header><h1>✨ MATCH LEGENDS ✨</h1><p>Play together. Connect worldwide.</p></header>
+<nav>
+<button class="active" data-tab="home">Početna</button><button data-tab="game">Igra</button><button data-tab="social">Prijatelji</button><button data-tab="chat">Poruke</button><button data-tab="video">Video poziv</button>
+</nav>
+<main>
+<section id="home" class="tab active">
+<div class="panel"><h2>Dobro došla u Match Legends 👑</h2><p id="who" class="muted">Nisi prijavljena.</p>
+<div class="row"><div class="stat"><b id="wins">0</b>Pobede (ovaj uređaj)</div><div class="stat"><b id="status">Offline</b>Veza</div></div></div>
+<div class="panel"><h2>Prijava / registracija</h2><p class="muted">Napravi nalog da bi koristila online čet i pozive.</p>
+<input id="email" type="email" placeholder="Email adresa"><input id="password" type="password" placeholder="Lozinka (najmanje 6 znakova)">
+<div class="row"><button class="primary" id="signup">Napravi nalog</button><button id="login">Prijavi se</button><button id="logout">Odjavi se</button></div>
+<p id="authMsg" class="muted"></p></div>
+<div class="panel"><h2>Šta sadrži projekat?</h2><p>🎮 Match-3 tabla • 🌍 online nalozi • 💬 stvarni chat • 🎥 WebRTC video poziv uz signalizaciju preko Supabase-a.</p><div class="notice">Da bi online funkcije radile, prvo napravi besplatan Supabase projekat, unesi URL i anon ključ u fajl app.js, pa pokreni SQL iz paketa. GitHub Pages sam ne obezbeđuje server.</div></div>
+</section>
+<section id="game" class="tab"><div class="panel"><div class="row"><h2>🎮 Match-3 arena</h2><button id="newGame">Nova tabla</button></div><p class="muted">Zameni susedne pločice i spoji najmanje tri iste. Ovo je trenutno lokalna igra; online mečevi zahtevaju dodatno povezivanje igrača.</p><b>Poeni: <span id="score">0</span></b><div id="board" class="grid"></div><p id="gameMsg" class="muted">Izaberi dve susedne pločice.</p></div></section>
+<section id="social" class="tab"><div class="panel"><h2>👥 Prijatelji / online igrači</h2><p class="muted">Lista registrovanih igrača i pozivi mogu se proširiti preko baze; za sada je spremno slanje poruke po email-u.</p><input id="friendEmail" type="email" placeholder="Email prijatelja"><button id="startChat" class="primary">Otvori razgovor</button><p id="friendMsg" class="muted"></p></div></section>
+<section id="chat" class="tab"><div class="panel"><h2>💬 Privatne poruke</h2><p class="muted">Unesi email osobe sa kojom razgovaraš.</p><input id="chatPeer" type="email" placeholder="Email prijatelja"><button id="openChat">Poveži razgovor</button><div id="chatLog" class="chatlog"></div><input id="chatText" placeholder="Napiši poruku..."><button id="sendChat" class="primary">Pošalji</button><p id="chatMsg" class="muted"></p></div></section>
+<section id="video" class="tab"><div class="panel"><h2>🎥 Video poziv</h2><p class="muted">Oboje morate biti prijavljeni i otvoriti istu sobu koristeći email druge osobe.</p><input id="videoPeer" type="email" placeholder="Email osobe koju zoveš"><div class="row"><button id="call" class="primary">Pozovi</button><button id="answer">Javi se</button><button id="hangup">Prekini</button></div><div id="callVideos"><video id="localVideo" autoplay muted playsinline></video><video id="remoteVideo" autoplay playsinline></video></div><p id="callMsg" class="muted">Pozivi zahtevaju HTTPS, dozvolu za kameru/mikrofon i podešen Supabase projekat.</p></div></section>
+</main>
+<footer>Match Legends • početni online projekat • Čuvaj privatnost i ne deli lične podatke sa nepoznatima.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+</body></html>
